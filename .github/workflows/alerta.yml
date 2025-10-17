@@ -1,0 +1,26 @@
+# .github/workflows/alerta.yml
+
+# Nombre del workflow que aparecerá en la pestaña "Actions" de GitHub
+name: Alerta de Push a Main
+
+# Define el disparador (trigger) del workflow.
+# En este caso, se ejecutará cada vez que se haga un 'push' a la rama 'main'.
+on:
+  push:
+    branches: [ main ]
+
+# Define los trabajos (jobs) que se van a ejecutar.
+jobs:
+  # El nombre de nuestro único job es 'enviar_notificacion'.
+  enviar_notificacion:
+    # El tipo de máquina virtual en la que se ejecutará el job. 'ubuntu-latest' es una opción común y confiable.
+    runs-on: ubuntu-latest
+
+    # Los pasos (steps) que se ejecutarán secuencialmente en este job.
+    steps:
+      # Primer y único paso: enviar la notificación usando el comando 'curl'.
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl \
+            -d "✅ Nuevo commit de ${{ github.actor }} en el repositorio ${{ github.repository }}." \
+            ntfy.sh/devops-itla
